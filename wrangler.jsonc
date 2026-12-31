@@ -10,7 +10,21 @@
   ],
   "assets": {
     "directory": "./public"
-  }
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BACKEND_DO",
+        "class_name": "BackendDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["BackendDO"]
+    }
+  ]
   // Attach custom domain once ishaninstitute.edu.in shows Active in Cloudflare:
   // "routes": [
   //   { "pattern": "api.ishaninstitute.edu.in", "custom_domain": true }

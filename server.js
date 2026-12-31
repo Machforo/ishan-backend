@@ -56,17 +56,31 @@ function connectWithRetry(attempt = 1) {
 
 let dbConnectPromise = null;
 async function ensureDbConnected() {
-  if (mongoose.connection.readyState === 1) return;
+  const state = mongoose.connection.readyState;
+  console.log('[DB] readyState =', state);
+  if (state === 1) return;
   const mongoUri = process.env.MONGODB_URI;
   if (!mongoUri) {
     throw new Error('MONGODB_URI is not configured');
   }
-  if (!dbConnectPromise) {
-    dbConnectPromise = mongoose.connect(mongoUri, MONGO_OPTS).finally(() => {
-      dbConnectPromise = null;
-    });
+  console.log('[DB] scheme =', mongoUri.split('://')[0]);
+  if (state !== 0) {
+    try { await mongoose.disconnect(); } catch (_) {}
   }
+  const connectPromise = mongoose.connect(mongoUri, {
+    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 5000,
+    socketTimeoutMS: 10000,
+    maxPoolSize: 1,
+  });
+  const timeoutPromise = new Promise((_, reject) =>
+    setTimeout(() => reject(new Error('DB connect timed out after 7s')), 7000)
+  );
+  dbConnectPromise = Promise.race([connectPromise, timeoutPromise]).finally(() => {
+    dbConnectPromise = null;
+  });
   await dbConnectPromise;
+  console.log('[DB] connected');
 }
 
 mongoose.connection.on('error', (err) => {
