@@ -24,9 +24,8 @@
       "tag": "v1",
       "new_sqlite_classes": ["BackendDO"]
     }
+  ],
+  "routes": [
+    { "pattern": "api.ishaninstitute.edu.in", "custom_domain": true }
   ]
-  // Attach custom domain once ishaninstitute.edu.in shows Active in Cloudflare:
-  // "routes": [
-  //   { "pattern": "api.ishaninstitute.edu.in", "custom_domain": true }
-  // ]
 }
