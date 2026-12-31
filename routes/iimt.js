@@ -82,7 +82,7 @@ router.get('/page-galleries', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.post('/page-galleries', async (req, res) => {
+router.post('/page-galleries', authMiddleware, async (req, res) => {
     try {
         let urlPath = req.body.urlPath || '';
         if (!urlPath.startsWith('/')) urlPath = '/' + urlPath;
@@ -94,7 +94,7 @@ router.post('/page-galleries', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.put('/page-galleries/:id', async (req, res) => {
+router.put('/page-galleries/:id', authMiddleware, async (req, res) => {
     try {
         if (req.body.urlPath) {
             let urlPath = req.body.urlPath;
@@ -107,7 +107,7 @@ router.put('/page-galleries/:id', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.delete('/page-galleries/:id', async (req, res) => {
+router.delete('/page-galleries/:id', authMiddleware, async (req, res) => {
     try {
         await GlobalGallery.findByIdAndDelete(req.params.id);
         res.json({ message: 'Deleted' });
@@ -148,7 +148,7 @@ router.get('/page-sections', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.post('/page-sections', async (req, res) => {
+router.post('/page-sections', authMiddleware, async (req, res) => {
     try {
         const item = new GlobalSection({ ...req.body, portal: 'iimt' });
         await item.save();
@@ -156,14 +156,14 @@ router.post('/page-sections', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.put('/page-sections/:id', async (req, res) => {
+router.put('/page-sections/:id', authMiddleware, async (req, res) => {
     try {
         const item = await GlobalSection.findByIdAndUpdate(req.params.id, req.body, { new: true });
         res.json(item);
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.delete('/page-sections/:id', async (req, res) => {
+router.delete('/page-sections/:id', authMiddleware, async (req, res) => {
     try {
         await GlobalSection.findByIdAndDelete(req.params.id);
         res.json({ message: 'Deleted' });

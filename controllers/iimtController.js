@@ -1,3 +1,4 @@
+const toLead = require('../utils/leadInput');
 const {
   IimtAboutUs, IimtAdmissionsPage, IimtCampusLifePage, IimtCareersPage,
   IimtCollegesPage, IimtContact, IimtContactPage, IimtDownloadsPage,
@@ -81,7 +82,7 @@ exports.deleteItem = (Model) => async (req, res) => {
 // --- Leads ---
 exports.createLead = async (req, res) => {
   try {
-    const lead = new IimtLead(req.body);
+    const lead = new IimtLead(toLead(req.body));
     await lead.save();
     res.status(201).json({ message: 'IIMT Enquiry submitted successfully' });
   } catch (err) {

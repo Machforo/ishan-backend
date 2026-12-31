@@ -1,3 +1,4 @@
+const toLead = require('../utils/leadInput');
 // Retry helper — retries on transient network/connection errors
 const RETRYABLE = ['ECONNRESET', 'ETIMEDOUT', 'ENOTFOUND', 'ECONNREFUSED'];
 async function withRetry(fn, retries = 2, delayMs = 300) {
@@ -97,7 +98,7 @@ exports.deleteItem = (Model) => async (req, res) => {
 // --- Leads (Generic) ---
 exports.createLead = (Model, siteName) => async (req, res) => {
   try {
-    const lead = new Model(req.body);
+    const lead = new Model(toLead(req.body));
     await lead.save();
     res.status(201).json({ message: `${siteName} Enquiry submitted successfully` });
   } catch (err) {

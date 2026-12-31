@@ -289,6 +289,7 @@ const iimtStudentZoneSchema = new mongoose.Schema({
 
 // --- IIMT Admissions ---
 const iimtAdmissionsSchema = new mongoose.Schema({
+  enquiryPage: { introText: String, counsellingPoints: [{ text: String }], onlinePortalText: String },
   howToApply: {
     highlight: String,
     bannerImage: String,

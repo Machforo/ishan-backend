@@ -267,6 +267,7 @@ const blogSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 const testimonialSchema = new mongoose.Schema({
+  rating: Number,
   name: String,
   designation: String,
   feedback: String,

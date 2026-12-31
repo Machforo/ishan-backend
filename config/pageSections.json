@@ -1,0 +1,2212 @@
+{
+ "legal": {
+  "facilities": [
+   {
+    "id": "header",
+    "name": "Page Header"
+   },
+   {
+    "id": "overview",
+    "name": "Page Content & Overview"
+   },
+   {
+    "id": "gallery",
+    "name": "Media Gallery"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry CTA"
+   }
+  ]
+ },
+ "pharmacy": {
+  "facilities": [
+   {
+    "id": "header",
+    "name": "Page Header"
+   },
+   {
+    "id": "amenities_overview",
+    "name": "Amenities overview"
+   },
+   {
+    "id": "facilities_grid",
+    "name": "Facilities grid"
+   },
+   {
+    "id": "gallery",
+    "name": "Media Gallery"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry CTA"
+   }
+  ],
+  "auditorium": [
+   {
+    "id": "header",
+    "name": "Page Header"
+   },
+   {
+    "id": "banner_image",
+    "name": "Banner Image"
+   },
+   {
+    "id": "overview",
+    "name": "Page Content & Overview"
+   },
+   {
+    "id": "specs_grid",
+    "name": "Specs grid"
+   },
+   {
+    "id": "notes",
+    "name": "Notes"
+   },
+   {
+    "id": "gallery",
+    "name": "Media Gallery"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry CTA"
+   }
+  ],
+  "sports": [
+   {
+    "id": "header",
+    "name": "Page Header"
+   },
+   {
+    "id": "banner_image",
+    "name": "Banner Image"
+   },
+   {
+    "id": "overview",
+    "name": "Page Content & Overview"
+   },
+   {
+    "id": "specs_grid",
+    "name": "Specs grid"
+   },
+   {
+    "id": "notes",
+    "name": "Notes"
+   },
+   {
+    "id": "gallery",
+    "name": "Media Gallery"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry CTA"
+   }
+  ],
+  "it_lab": [
+   {
+    "id": "header",
+    "name": "Page Header"
+   },
+   {
+    "id": "banner_image",
+    "name": "Banner Image"
+   },
+   {
+    "id": "overview",
+    "name": "Page Content & Overview"
+   },
+   {
+    "id": "specs_grid",
+    "name": "Specs grid"
+   },
+   {
+    "id": "notes",
+    "name": "Notes"
+   },
+   {
+    "id": "gallery",
+    "name": "Media Gallery"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry CTA"
+   }
+  ],
+  "cultural_activities": [
+   {
+    "id": "header",
+    "name": "Page Header"
+   },
+   {
+    "id": "banner_image",
+    "name": "Banner Image"
+   },
+   {
+    "id": "overview",
+    "name": "Page Content & Overview"
+   },
+   {
+    "id": "specs_grid",
+    "name": "Specs grid"
+   },
+   {
+    "id": "notes",
+    "name": "Notes"
+   },
+   {
+    "id": "gallery",
+    "name": "Media Gallery"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry CTA"
+   }
+  ]
+ },
+ "ayurveda": {
+  "principal_message": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Dr. Vijay Kumar Sharma"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "mission_vision": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Our Vision"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Core Values"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "approvals": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Approved by India's Apex AYUSH Regulatory Body"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "mandatory_disclosure": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "NCISM Compliance Statement"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "why_choose_us": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "6 Reasons BAMS Students Choose IAMC"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "code_of_conduct": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Main content"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "faqs": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Common Inquiries"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "scope_of_bams": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "India's AYUSH Sector Is One of the Fastest Growing Health Se"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Content part 3"
+   },
+   {
+    "id": "block_1_3",
+    "name": "Apply for BAMS"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "syllabus": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Phase-wise BAMS Syllabus"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Download PDF"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "admissions": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "5-Step Admission Process"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Documents Required"
+   },
+   {
+    "id": "block_1_3",
+    "name": "Content part 4"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "scholarships": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Scholarships for BAMS Students"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Eligibility"
+   },
+   {
+    "id": "block_1_2",
+    "name": "How to Apply"
+   },
+   {
+    "id": "block_1_3",
+    "name": "Scholarship Awardees"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "certificate_programs": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Ishan Pharmacy offers structured certificate programs alongs"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Eligibility:"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "faculty": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Qual."
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "visiting_faculty": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Ishan Ayurveda invites distinguished visiting faculty — seni"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Industry Expert"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "departments": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Departments will be listed here shortly."
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "ayurvedic_siddhanta": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "rachana_sharir": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "kriya_sharir": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "dravyaguna_vigyana": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "rasa_shastra": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "kaumarabhritya": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "prasuti_stri_roga": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "kayachikitsa": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "panchkarma": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "shalya_tantra": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "shalakya_tantra": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "swasthavritta_yoga": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "agada_tantra": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "samhita_sanskrit": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Department Overview"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Laboratory & Practical Training"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "facilities": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Content part 3"
+   },
+   {
+    "id": "block_1_3",
+    "name": "Interior Details"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "anti_ragging": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Anti-Ragging Committee"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "grievance_redressal": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Redressal Process"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "hospital": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "herbal_garden": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "200+ Medicinal Species on Campus"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Key Medicinal Species"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Garden Experience"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "hostel": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Warden Contact & Admissions"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "auditorium": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Main content"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "sports": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Main content"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "library": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Main content"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "it_lab": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Main content"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "cultural_activities": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Main content"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "auditorium_sports": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Seminar Hall & Auditorium"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Auditorium & Events"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Sports & Recreation"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "news_events": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Read More"
+   },
+   {
+    "id": "block_1_3",
+    "name": "No news or events found."
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "events_calendar": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Plan Your Campus Experience"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "photo_gallery": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Ishan Ayurvedic Medical College's gallery is a visual record"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "No photos found in the \""
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "video_gallery": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Watch Ishan Ayurvedic Medical College in action — clinical p"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "No videos available at the moment."
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "press_coverage": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Ishan Ayurvedic Medical College's clinical outreach, medical"
+   },
+   {
+    "id": "block_1_1",
+    "name": "READ MORE"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Placeholder news articles shown — add real press coverage vi"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "downloads": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Access mandatory forms, academic calendars, syllabus documen"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "past_papers": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Prepare with Confidence"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "fee_payment": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Pay tuition fees, hostel charges, and examination fees onlin"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "student_portal": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "ERP Login"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "research_journal": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Advancing Ayurvedic Scholarship Through Rigorous Research"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Download Submission Guidelines"
+   },
+   {
+    "id": "block_1_3",
+    "name": "Editorial Board"
+   },
+   {
+    "id": "block_1_4",
+    "name": "Research Activities"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "publications": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "The faculty and students of Ishan Ayurvedic Medical College "
+   },
+   {
+    "id": "block_1_1",
+    "name": "DOI:"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "research_projects": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "alumni_network": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Our Notable Alumni"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Content part 3"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "placements": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Placement Process"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Our Recruiting Partners"
+   },
+   {
+    "id": "block_1_3",
+    "name": "Student Success Stories"
+   },
+   {
+    "id": "block_1_4",
+    "name": "Placement Ceremonies"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "contact": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Ishan Ayurvedic Medical College's team is available to assis"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Contact Directory"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Campus Exteriors"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "feedback": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Ishan Ayurvedic Medical College values feedback from student"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "careers": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Current Openings"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Life at Ishan Ayurveda"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "thank_you": [
+   {
+    "id": "block_0",
+    "name": "Thank You!"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ]
+ },
+ "hospital": {},
+ "iimt": {
+  "about_us": [
+   {
+    "id": "about-banner",
+    "name": "About banner"
+   },
+   {
+    "id": "our-story",
+    "name": "Legacy of Shaping Professional Excellence"
+   },
+   {
+    "id": "key-differentiators",
+    "name": "Key Differentiators"
+   },
+   {
+    "id": "our-journey",
+    "name": "Our Journey"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "education_overview": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Banner image"
+   },
+   {
+    "id": "block_2",
+    "name": "Interactive Learning & Classrooms"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "pedagogy_labs": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Banner image"
+   },
+   {
+    "id": "block_2_0",
+    "name": "Facility Overview"
+   },
+   {
+    "id": "block_2_1",
+    "name": "Lab Equipment Closeups"
+   },
+   {
+    "id": "block_3",
+    "name": "Practice Teaching Programme"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "admissions_enquiry": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Begin Your Journey"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "consultation": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Why Book a Consultation?"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "scholarships": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Banner image"
+   },
+   {
+    "id": "block_2",
+    "name": "Scholarship Award Ceremony"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "visiting_faculty": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "IIMT's visiting faculty program bridges the gap between acad"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "news_events": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Content part 2"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Content part 3"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "certificate_programs": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Eligibility:"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "skill_development": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Main content"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "cultural_activities": [
+   {
+    "id": "header",
+    "name": "Page Header & Intro"
+   },
+   {
+    "id": "overview",
+    "name": "Overview & Highlights"
+   },
+   {
+    "id": "photos",
+    "name": "Photos"
+   },
+   {
+    "id": "cta",
+    "name": "Admissions Enquiry CTA"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "sports": [
+   {
+    "id": "header",
+    "name": "Page Header & Intro"
+   },
+   {
+    "id": "overview",
+    "name": "Overview & Highlights"
+   },
+   {
+    "id": "photos",
+    "name": "Photos"
+   },
+   {
+    "id": "cta",
+    "name": "Admissions Enquiry CTA"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "e_cell": [
+   {
+    "id": "header",
+    "name": "Page Header & Intro"
+   },
+   {
+    "id": "about",
+    "name": "About E-Cell & Incubation Hub"
+   },
+   {
+    "id": "internships",
+    "name": "Corporate Internship Programs"
+   },
+   {
+    "id": "stories",
+    "name": "Entrepreneurial Success Stories"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "events_calendar": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Plan Your Campus Experience"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "debates_gd": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Preparing Students for Corporate Leadership"
+   },
+   {
+    "id": "block_1_2",
+    "name": "Content part 3"
+   },
+   {
+    "id": "block_2",
+    "name": "Past Event Highlights"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "industrial_visits": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Beyond the Classroom Walls"
+   },
+   {
+    "id": "block_2_0",
+    "name": "Recent Industrial Visits"
+   },
+   {
+    "id": "block_2_1",
+    "name": "Program:"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "guest_lectures": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Engaging with Industry Pioneers"
+   },
+   {
+    "id": "block_2",
+    "name": "National Seminars & Conferences"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "facilities": [
+   {
+    "id": "header",
+    "name": "Page Header"
+   },
+   {
+    "id": "overview",
+    "name": "Page Content & Overview"
+   },
+   {
+    "id": "photos",
+    "name": "Photos"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry CTA"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "it_lab": [
+   {
+    "id": "header",
+    "name": "Page Header & Intro"
+   },
+   {
+    "id": "overview",
+    "name": "Overview & Highlights"
+   },
+   {
+    "id": "photos",
+    "name": "Photos"
+   },
+   {
+    "id": "cta",
+    "name": "Admissions Enquiry CTA"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "library": [
+   {
+    "id": "header",
+    "name": "Page Header & Intro"
+   },
+   {
+    "id": "overview",
+    "name": "Overview & Highlights"
+   },
+   {
+    "id": "photos",
+    "name": "Photos"
+   },
+   {
+    "id": "cta",
+    "name": "Admissions Enquiry CTA"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "auditorium": [
+   {
+    "id": "header",
+    "name": "Page Header & Intro"
+   },
+   {
+    "id": "overview",
+    "name": "Overview & Highlights"
+   },
+   {
+    "id": "photos",
+    "name": "Photos"
+   },
+   {
+    "id": "cta",
+    "name": "Admissions Enquiry CTA"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "hostel": [
+   {
+    "id": "header",
+    "name": "Page Header & Intro"
+   },
+   {
+    "id": "overview",
+    "name": "Overview & Highlights"
+   },
+   {
+    "id": "photos",
+    "name": "Photos"
+   },
+   {
+    "id": "cta",
+    "name": "Admissions Enquiry CTA"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "photo_gallery": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Upload photos via the CMS gallery manager to populate this s"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "video_gallery": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1_0",
+    "name": "Content part 1"
+   },
+   {
+    "id": "block_1_1",
+    "name": "Video placeholders shown — embed YouTube videos via CMS."
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "press_coverage": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "CLIP"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "downloads": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Main content"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "past_papers": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Prepare with Confidence"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "code_of_conduct": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Main content"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "fee_payment": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "For payment issues, contact the accounts office at"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "student_portal": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Office 365 Login"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "research_journal": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Banner image"
+   },
+   {
+    "id": "block_2",
+    "name": "Visit Journal Website"
+   },
+   {
+    "id": "cta",
+    "name": "Enquiry banner"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "careers": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Apply"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "feedback": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Feedback Submitted!"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "anti_ragging": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Anti-Ragging Committee"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "grievance_redressal": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Grievance Process"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ],
+  "privacy_policy": [
+   {
+    "id": "header",
+    "name": "Page header"
+   },
+   {
+    "id": "block_1",
+    "name": "Information We Collect"
+   },
+   {
+    "id": "gallery",
+    "name": "Page photo gallery (images added for this page)",
+    "type": "gallery"
+   }
+  ]
+ }
+}

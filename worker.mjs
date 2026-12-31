@@ -17,7 +17,11 @@ export class BackendDO extends DurableObject {
 
 export default {
   async fetch(request, env) {
-    const id = env.BACKEND_DO.idFromName("ishan-backend-singleton");
+    // One instance per deployed version. Its open database connection keeps an
+    // instance alive, so a fixed name would go on running the old code after a
+    // deploy. The instance stores nothing, so starting a new one is safe.
+    const version = env.CF_VERSION_METADATA?.id ?? "local";
+    const id = env.BACKEND_DO.idFromName(`ishan-backend-${version}`);
     const stub = env.BACKEND_DO.get(id);
     return stub.fetch(request);
   },

@@ -1,15 +1,18 @@
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
+const getJwtSecret = require('../config/jwtSecret');
 
 // Ensure default admin exists
 const ensureAdminExists = async () => {
     try {
         const superAdminEmail = 'super-admin@gmail.com';
-        const existingSuper = await User.findOne({ email: superAdminEmail });
+        const existingSuper = await User.findOne({ role: 'super_admin' });
         if (!existingSuper) {
             const salt = await bcrypt.genSalt(10);
-            const hashedPassword = await bcrypt.hash('admin@123', salt);
+            const initialPassword = process.env.ADMIN_INITIAL_PASSWORD || crypto.randomBytes(9).toString('base64url');
+            const hashedPassword = await bcrypt.hash(initialPassword, salt);
             await User.create({ 
                 email: superAdminEmail, 
                 password: hashedPassword, 
@@ -22,7 +25,9 @@ const ensureAdminExists = async () => {
                     canDelete: true
                 }
             });
-            console.log('Super Admin created: super-admin@gmail.com / admin@123');
+            console.log(process.env.ADMIN_INITIAL_PASSWORD
+                ? `Super Admin created: ${superAdminEmail}`
+                : `Super Admin created: ${superAdminEmail} / ${initialPassword} (change this password)`);
         }
     } catch (err) {
         console.error('Error ensuring super admin exists:', err);
@@ -40,7 +45,7 @@ exports.login = async (req, res) => {
         if (!isMatch) return res.status(400).json({ message: 'Invalid credentials' });
 
         const payload = { id: user._id, role: user.role, permissions: user.permissions };
-        const token = jwt.sign(payload, process.env.JWT_SECRET || 'ishan_secret_123', { expiresIn: '1d' });
+        const token = jwt.sign(payload, getJwtSecret(), { expiresIn: '1d' });
 
         res.json({ token, user: { id: user._id, email: user.email, role: user.role, permissions: user.permissions } });
     } catch (err) {

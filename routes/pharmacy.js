@@ -21,7 +21,8 @@ const singletons = [
   { path: '/navbar', model: models.PharmacyNavbar },
   { path: '/footer', model: models.PharmacyFooter },
   { path: '/mandatorydisclosure', model: models.PharmacyMandatoryDisclosure },
-  { path: '/codeofconduct', model: models.PharmacyCodeOfConduct }
+  { path: '/codeofconduct', model: models.PharmacyCodeOfConduct },
+  { path: '/campuslife', model: models.PharmacyCampusLife }
 ];
 
 singletons.forEach(({ path, model }) => {
@@ -54,10 +55,15 @@ const collections = [
 ];
 
 collections.forEach(({ path, model }) => {
-  router.get(path, genericCtrl.getCollection(model));
   if (path === '/feedback') {
-    router.post(path, genericCtrl.createItem(model));
+    // Visitors may submit feedback, but only signed-in admins may read it.
+    router.get(path, authMiddleware, genericCtrl.getCollection(model));
+    router.post(path, (req, res, next) => {
+      if (!String(req.body?.message || '').trim() && !req.body?.rating) return res.status(400).json({ message: 'Please write your feedback first' });
+      next();
+    }, genericCtrl.createItem(model));
   } else {
+    router.get(path, genericCtrl.getCollection(model));
     router.post(path, authMiddleware, genericCtrl.createItem(model));
   }
   router.put(`${path}/:id`, authMiddleware, genericCtrl.updateItem(model));
@@ -103,7 +109,7 @@ router.get('/page-galleries', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.post('/page-galleries', async (req, res) => {
+router.post('/page-galleries', authMiddleware, async (req, res) => {
     try {
         let urlPath = req.body.urlPath || '';
         if (!urlPath.startsWith('/')) urlPath = '/' + urlPath;
@@ -115,7 +121,7 @@ router.post('/page-galleries', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.put('/page-galleries/:id', async (req, res) => {
+router.put('/page-galleries/:id', authMiddleware, async (req, res) => {
     try {
         if (req.body.urlPath) {
             let urlPath = req.body.urlPath;
@@ -128,7 +134,7 @@ router.put('/page-galleries/:id', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.delete('/page-galleries/:id', async (req, res) => {
+router.delete('/page-galleries/:id', authMiddleware, async (req, res) => {
     try {
         await GlobalGallery.findByIdAndDelete(req.params.id);
         res.json({ message: 'Deleted' });
@@ -169,7 +175,7 @@ router.get('/page-sections', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.post('/page-sections', async (req, res) => {
+router.post('/page-sections', authMiddleware, async (req, res) => {
     try {
         const item = new GlobalSection({ ...req.body, portal: 'pharmacy' });
         await item.save();
@@ -177,14 +183,14 @@ router.post('/page-sections', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.put('/page-sections/:id', async (req, res) => {
+router.put('/page-sections/:id', authMiddleware, async (req, res) => {
     try {
         const item = await GlobalSection.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
         res.json(item);
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.delete('/page-sections/:id', async (req, res) => {
+router.delete('/page-sections/:id', authMiddleware, async (req, res) => {
     try {
         await GlobalSection.findByIdAndDelete(req.params.id);
         res.json({ message: 'Deleted' });

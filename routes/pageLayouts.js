@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const authMiddleware = require('../middleware/auth');
 const PageLayout = require('../models/PageLayout');
 const GlobalSection = require('../models/GlobalSection');
 
@@ -21,15 +22,13 @@ const DEFAULT_HOSPITAL_LAYOUTS = {
     { id: 'header', name: 'Page Header & Intro', type: 'builtin', order: 0, isHidden: false },
     { id: 'story', name: 'Our Story (Healing Legacy)', type: 'builtin', order: 1, isHidden: false },
     { id: 'missionVision', name: 'Mission & Vision + Values', type: 'builtin', order: 2, isHidden: false },
-    { id: 'whyChooseUs', name: 'Why Choose Us (Reasons Grid)', type: 'builtin', order: 3, isHidden: false },
-    { id: 'cta', name: 'Consultation Booking CTA', type: 'builtin', order: 4, isHidden: false }
+    { id: 'whyChooseUs', name: 'Why Choose Us (Reasons Grid)', type: 'builtin', order: 3, isHidden: false }
   ],
   why_ishan: [
     { id: 'header', name: 'Page Header & Intro', type: 'builtin', order: 0, isHidden: false },
     { id: 'story', name: 'Our Healing Legacy & Story', type: 'builtin', order: 1, isHidden: false },
     { id: 'missionVision', name: 'Mission & Vision + Institutional Values', type: 'builtin', order: 2, isHidden: false },
-    { id: 'whyChooseUs', name: 'Why Choose Us (Distinct Advantages)', type: 'builtin', order: 3, isHidden: false },
-    { id: 'cta', name: 'Consultation Booking CTA', type: 'builtin', order: 4, isHidden: false }
+    { id: 'whyChooseUs', name: 'Why Choose Us (Distinct Advantages)', type: 'builtin', order: 3, isHidden: false }
   ],
   doctors: [
     { id: 'header', name: 'Page Header & Intro', type: 'builtin', order: 0, isHidden: false },
@@ -1693,9 +1692,7 @@ const DEFAULT_IIMT_LAYOUTS = {
 ],
   contact: [
     { id: 'header', name: 'Page Header & Intro', type: 'builtin', order: 0, isHidden: false },
-    { id: 'contact_cards', name: 'Contact & Location Info Cards', type: 'builtin', order: 1, isHidden: false },
-    { id: 'contact_form', name: 'Contact Form', type: 'builtin', order: 2, isHidden: false },
-    { id: 'campus_map', name: 'Campus Map', type: 'builtin', order: 3, isHidden: false }
+    { id: 'contact_cards', name: 'Contact Details, Enquiry Form & Map', type: 'builtin', order: 1, isHidden: false }
   ],
   careers: [
     { id: 'header', name: 'Page Header & Intro', type: 'builtin', order: 0, isHidden: false },
@@ -2466,6 +2463,15 @@ const DEFAULT_LANDING2_LAYOUTS = {
 };
 
 // URL path mapping for pages to unify with URL-based sections (GlobalSection)
+// Same page, different address on some websites.
+const SITE_PAGE_URLS = {
+  legal: { education_overview: '/programs-overview' },
+  pharmacy: { education_overview: '/programs-overview', code_of_conduct: '/code-of-conduct-discipline' },
+  hospital: { faqs: '/patient-services/faqs', about_us: '/about' },
+};
+const urlForPage = (siteKey, pageId) =>
+  SITE_PAGE_URLS[siteKey]?.[pageId] || PAGE_URL_MAP[pageId] || ('/' + pageId.replace(/_/g, '-'));
+
 const PAGE_URL_MAP = {
   // Common / Shared
   homepage: '/',
@@ -2639,7 +2645,35 @@ const getPortalAliases = (siteKey) => {
  * Helper to get default sections for a site and page.
  * Never returns a 2-section stub. Every page receives a realistic, rich multi-section schema.
  */
-function getDefaultSectionsFor(siteKey, pageId) {
+// Sections that really exist on the page, read from the websites' code by
+// ishan-admin/scripts/extract-page-sections.cjs.
+let PAGE_SECTIONS = {};
+try { PAGE_SECTIONS = require('../config/pageSections.json'); } catch { /* not generated yet */ }
+
+const realSectionsFor = (siteKey, pageId) => {
+  const pages = Object.hasOwn(PAGE_SECTIONS, siteKey) ? PAGE_SECTIONS[siteKey] : null;
+  return pages && Object.hasOwn(pages, pageId) ? pages[pageId] : null;
+};
+
+/** Drops saved entries for sections the page does not have, and adds ones it gained since. */
+function reconcileSections(siteKey, pageId, sections) {
+  const real = realSectionsFor(siteKey, pageId);
+  if (!real) return sections;
+  const norm = (id) => String(id || '').replace(/-/g, '_');
+  const known = new Set(real.map((s) => norm(s.id)));
+  const kept = sections.filter((s) => s.type !== 'builtin' || known.has(norm(s.id)));
+  const present = new Set(kept.map((s) => norm(s.id)));
+  real.forEach((s, i) => {
+    if (present.has(norm(s.id))) return;
+    const before = real.slice(0, i).reverse().map((r) => kept.findIndex((k) => norm(k.id) === norm(r.id))).find((x) => x >= 0);
+    kept.splice(before === undefined ? 0 : before + 1, 0, { id: s.id, name: s.name, type: s.type || 'builtin', isHidden: false });
+  });
+  return kept.map((s, order) => ({ ...s, order }));
+}
+
+function getDefaultSectionsFor(siteKey, pageId, handWritten = false) {
+  const real = handWritten ? null : realSectionsFor(siteKey, pageId);
+  if (real) return real.map((s, order) => ({ id: s.id, name: s.name, type: s.type || 'builtin', order, isHidden: false }));
   if (siteKey === 'hospital' && DEFAULT_HOSPITAL_LAYOUTS[pageId]) {
     return JSON.parse(JSON.stringify(DEFAULT_HOSPITAL_LAYOUTS[pageId]));
   }
@@ -2681,7 +2715,7 @@ router.get('/:siteKey/:pageId', async (req, res) => {
     const siteKey = req.params.siteKey;
     const portalAliases = getPortalAliases(siteKey);
     const pageId = normalizePageId(req.params.pageId);
-    const urlPath = PAGE_URL_MAP[pageId] || ('/' + pageId);
+    const urlPath = urlForPage(siteKey, pageId);
 
     let layout = await PageLayout.findOne({ siteKey: { $in: portalAliases }, pageId }).lean();
     const defaultSecs = getDefaultSectionsFor(siteKey, pageId);
@@ -2694,6 +2728,7 @@ router.get('/:siteKey/:pageId', async (req, res) => {
         const customSecs = layout.sections.filter(s => s.type !== 'builtin');
         sections = [...defaultSecs, ...customSecs];
       }
+      sections = reconcileSections(siteKey, pageId, sections.map((s) => (s.toObject ? s.toObject() : s)));
     }
 
     // Synchronize with URL-based sections in GlobalSection
@@ -2770,7 +2805,7 @@ router.get('/:siteKey/:pageId', async (req, res) => {
  * DELETE /api/page-layouts/:siteKey/:pageId
  * Reset page layout back to default schema
  */
-router.delete('/:siteKey/:pageId', async (req, res) => {
+router.delete('/:siteKey/:pageId', authMiddleware, async (req, res) => {
   try {
     const siteKey = req.params.siteKey;
     const portalAliases = getPortalAliases(siteKey);
@@ -2786,7 +2821,7 @@ router.delete('/:siteKey/:pageId', async (req, res) => {
  * POST /api/page-layouts/:siteKey/:pageId/reset
  * Reset page layout back to default schema and return the default sections
  */
-router.post('/:siteKey/:pageId/reset', async (req, res) => {
+router.post('/:siteKey/:pageId/reset', authMiddleware, async (req, res) => {
   try {
     const siteKey = req.params.siteKey;
     const portalAliases = getPortalAliases(siteKey);
@@ -2819,7 +2854,7 @@ router.get('/:siteKey', async (req, res) => {
  * Save or update the entire layout (ordered sections, custom sections, visibility).
  * Automatically synchronizes custom HTML sections with GlobalSection for that page's URL!
  */
-router.put('/:siteKey/:pageId', async (req, res) => {
+router.put('/:siteKey/:pageId', authMiddleware, async (req, res) => {
   try {
     const siteKey = req.params.siteKey;
     const portalAliases = getPortalAliases(siteKey);
@@ -2844,7 +2879,7 @@ router.put('/:siteKey/:pageId', async (req, res) => {
     );
 
     // Sync custom HTML sections to GlobalSection for this URL path
-    const urlPath = PAGE_URL_MAP[pageId] || ('/' + pageId);
+    const urlPath = urlForPage(siteKey, pageId);
     const customHtmlSections = sections
       .filter(s => (s.type === 'custom_html' || s.htmlContent) && !s.isHidden)
       .map(s => ({
@@ -2877,7 +2912,7 @@ router.put('/:siteKey/:pageId', async (req, res) => {
  * POST /api/page-layouts/:siteKey/:pageId/sections
  * Add a single new custom section to a page at a specified position.
  */
-router.post('/:siteKey/:pageId/sections', async (req, res) => {
+router.post('/:siteKey/:pageId/sections', authMiddleware, async (req, res) => {
   try {
     const siteKey = req.params.siteKey;
     const portalAliases = getPortalAliases(siteKey);
@@ -2917,7 +2952,7 @@ router.post('/:siteKey/:pageId/sections', async (req, res) => {
  * DELETE /api/page-layouts/:siteKey/:pageId/sections/:sectionId
  * Delete a custom section.
  */
-router.delete('/:siteKey/:pageId/sections/:sectionId', async (req, res) => {
+router.delete('/:siteKey/:pageId/sections/:sectionId', authMiddleware, async (req, res) => {
   try {
     const siteKey = req.params.siteKey;
     const portalAliases = getPortalAliases(siteKey);
@@ -2942,3 +2977,4 @@ router.delete('/:siteKey/:pageId/sections/:sectionId', async (req, res) => {
 });
 
 module.exports = router;
+module.exports.helpers = { getDefaultSectionsFor, normalizePageId, urlForPage };

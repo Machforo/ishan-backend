@@ -10,11 +10,17 @@ router.get('/', genericCtrl.getSection(LandingPage2));
 router.put('/', authMiddleware, genericCtrl.updateSection(LandingPage2));
 
 // Leads
-router.get('/leads', authMiddleware, genericCtrl.getCollection(Lead));
+router.get('/leads', authMiddleware, async (req, res) => {
+  try {
+    res.json(await Lead.find({ source: /^Landing Page 2/ }).sort({ createdAt: -1 }));
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 router.post('/leads', (req, res, next) => {
-  req.body.source = "Landing Page 2";
+  req.body = { ...(req.body || {}), source: "Landing Page 2" + (req.body?.source ? ` - ${req.body.source}` : "") };
   next();
-}, genericCtrl.createItem(Lead));
+}, genericCtrl.createLead(Lead, 'Landing Page 2'));
 router.put('/leads/:id', authMiddleware, genericCtrl.updateItem(Lead));
 router.delete('/leads/:id', authMiddleware, genericCtrl.deleteItem(Lead));
 
@@ -52,7 +58,7 @@ router.get('/page-galleries', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.post('/page-galleries', async (req, res) => {
+router.post('/page-galleries', authMiddleware, async (req, res) => {
     try {
         let urlPath = req.body.urlPath || '';
         if (!urlPath.startsWith('/')) urlPath = '/' + urlPath;
@@ -64,7 +70,7 @@ router.post('/page-galleries', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.put('/page-galleries/:id', async (req, res) => {
+router.put('/page-galleries/:id', authMiddleware, async (req, res) => {
     try {
         if (req.body.urlPath) {
             let urlPath = req.body.urlPath;
@@ -77,7 +83,7 @@ router.put('/page-galleries/:id', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.delete('/page-galleries/:id', async (req, res) => {
+router.delete('/page-galleries/:id', authMiddleware, async (req, res) => {
     try {
         await GlobalGallery.findByIdAndDelete(req.params.id);
         res.json({ message: 'Deleted' });
@@ -118,7 +124,7 @@ router.get('/page-sections', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.post('/page-sections', async (req, res) => {
+router.post('/page-sections', authMiddleware, async (req, res) => {
     try {
         const item = new GlobalSection({ ...req.body, portal: 'landingPage2' });
         await item.save();
@@ -126,14 +132,14 @@ router.post('/page-sections', async (req, res) => {
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.put('/page-sections/:id', async (req, res) => {
+router.put('/page-sections/:id', authMiddleware, async (req, res) => {
     try {
         const item = await GlobalSection.findByIdAndUpdate(req.params.id, req.body, { new: true });
         res.json(item);
     } catch(e) { res.status(500).json({error: e.message}); }
 });
 
-router.delete('/page-sections/:id', async (req, res) => {
+router.delete('/page-sections/:id', authMiddleware, async (req, res) => {
     try {
         await GlobalSection.findByIdAndDelete(req.params.id);
         res.json({ message: 'Deleted' });

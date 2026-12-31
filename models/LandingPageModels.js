@@ -62,14 +62,16 @@ const newsSchema = new mongoose.Schema({
   date: String,
   title: String,
   description: String, // Added as per user request
-  image: String
+  image: String,
+  link: String // optional: where the news card goes
 });
 
 const socialPostSchema = new mongoose.Schema({
   id: Number,
   likes: Number,
   image: String,
-  caption: String
+  caption: String,
+  link: String // optional: the original post
 });
 
 const navMenuItemSchema = new mongoose.Schema({
@@ -143,6 +145,7 @@ const landingPageSchema = new mongoose.Schema({
     ctaLink: { type: String, default: "#about" }
   },
   news: [newsSchema],
+  newsSection: { viewAllLink: String },
   socialPosts: [socialPostSchema],
   navMenu: [navMenuItemSchema],
   contactInfo: {
@@ -151,7 +154,8 @@ const landingPageSchema = new mongoose.Schema({
     email: { type: String, default: "admissions@ishan.ac" },
     officeHours: { type: String, default: "9:00 AM - 5:00 PM" },
     instagramHandle: { type: String, default: "@ishan_institutions" },
-    instagramLink: { type: String, default: "#" }
+    instagramLink: { type: String, default: "" },
+    whatsappNumber: { type: String, default: "918448797700" }
   },
   footerLabels: {
     about: { type: String }, admissions: { type: String }, quickLinks: { type: String }, approvals: { type: String }, group: { type: String }, copyright: { type: String }, privacy: { type: String }, terms: { type: String }, sitemap: { type: String }

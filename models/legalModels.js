@@ -15,7 +15,7 @@ const homePageSchema = new mongoose.Schema({
   gallery: [{ image: String }],
   contactUs: { title: String, content: String, phone: String, address: String, workingHours: String },
   footer: { quickLinks: [{ text: String, link: String }], contact: { address: String, phone: String, email: String } },
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Faculty Collection ---
@@ -30,7 +30,7 @@ const facultySchema = new mongoose.Schema({
   experience: String,
   image: String,
   departmentBanner: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Programs Collection ---
@@ -46,12 +46,13 @@ const programSchema = new mongoose.Schema({
   careerScope: String,
   image: String,
   bannerImage: String,
-  studentActivityImages: [{ url: String }],
+  studentActivityImages: [{ url: String, caption: String }],
   placementOutcomeImage: String,
+  placementOutcomeImages: [{ url: String, caption: String }],
   facultyTeachingImage: String,
-  images: [{ url: String }],
+  images: [{ url: String, caption: String }],
   slug: { type: String, unique: true },
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Research Singleton ---
@@ -59,7 +60,7 @@ const researchSchema = new mongoose.Schema({
   overview: String,
   projects: [{ title: String, description: String, status: String }],
   publications: [{ title: String, author: String, journal: String, year: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Shared Lead Schema ---
@@ -72,7 +73,7 @@ const testimonialSchema = new mongoose.Schema({
   designation: String,
   feedback: String,
   type: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- News Collection ---
@@ -83,7 +84,7 @@ const newsSchema = new mongoose.Schema({
   category: String,
   description: String,
   link: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Career & Feedback Pages ---
@@ -101,7 +102,7 @@ const contactSchema = new mongoose.Schema({
   phone: String,
   email: String,
   mapEmbed: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Generic Page Collection ---
@@ -111,33 +112,33 @@ const pageSchema = new mongoose.Schema({
   content: String,
   images: [{ image: String }],
   seo: { metaTitle: String, metaDescription: String },
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- FAQ Collection ---
 const faqSchema = new mongoose.Schema({
   question: String,
   answer: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- About Us Singleton ---
 const aboutUsSchema = new mongoose.Schema({
   ourStory: { title: String, content: String, image: String },
   bannerImage: String,
-  editorialPhotos: [{ url: String }],
+  editorialPhotos: [{ url: String, caption: String }],
   milestones: [{ year: String, title: String, desc: String, event: String }],
   keyDifferentiators: [{ title: String }],
   principalMessage: { name: String, designation: String, message: String, image: String, candidImage: String },
   missionVision: { vision: String, mission: String, coreValues: String, image1: String, image2: String, bannerImage: String },
   approvals: [{ title: String, description: String, logo: String }],
   approvalsPageBanner: String, approvalsHeading: String, approvalsDescription: String,
-  WhyIshanLaw: { content: String, image: String, bannerImage: String, images: [{ url: String }], reasons: [{ title: String, description: String, icon: String }] },
+  WhyIshanLaw: { content: String, image: String, bannerImage: String, images: [{ url: String, caption: String }], reasons: [{ title: String, description: String, icon: String }] },
   bestPractices: [{ title: String, content: String, image: String }],
   bestPracticesBanner: String,
-  greenInitiatives: { content: String, image: String, bannerImage: String, images: [{ url: String }], initiatives: [{ title: String, desc: String, stat: String, icon: String }] },
+  greenInitiatives: { content: String, image: String, bannerImage: String, images: [{ url: String, caption: String }], initiatives: [{ title: String, desc: String, stat: String, icon: String }] },
   faqsBanner: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Regulatory Singletons ---
@@ -147,7 +148,7 @@ const mandatoryDisclosureSchema = new mongoose.Schema({ title: String, subtitle:
   disclosureItems: [{ category: String, items: String }],
   antiRagging: { title: String, subtitle: String, bannerImage: String, helpline: String, content: String, image: String, committeeText: String, reportMethods: [{ method: String }], pledgeTitle: String, pledgeText: String },
   grievanceRedressal: { title: String, subtitle: String, bannerImage: String, content: String, image: String, portalLink: String, process: [{ step: String, description: String }] },
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const codeOfConductSchema = new mongoose.Schema({
@@ -156,8 +157,9 @@ const codeOfConductSchema = new mongoose.Schema({
   content: String,
   intro: String,
   image: String,
+  bannerImage: String,
   rules: [{ category: String, items: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Facility / Lab Schema ---
@@ -169,10 +171,10 @@ const facilitySchema = new mongoose.Schema({
   overviewContent: String,
   image: String,
   bannerImage: String,
-  editorialPhotos: [{ url: String }],
-  images: [{ url: String }],
+  editorialPhotos: [{ url: String, caption: String }],
+  images: [{ url: String, caption: String }],
   highlights: [{ title: String, description: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Student Hub & Events Schemas ---
@@ -182,7 +184,7 @@ const downloadSchema = new mongoose.Schema({
   overview: String,
   image: String,
   files: [{ name: String, fileType: String, category: String, size: String, url: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 // --- Guest Lecture (collection, one doc per lecture) ---
@@ -194,7 +196,7 @@ const lectureSchema = new mongoose.Schema({
   image: String,
   description: String,
   topics: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 
@@ -205,9 +207,9 @@ const visitSchema = new mongoose.Schema({
   overviewContent: String,
   image: String,
   bannerImage: String,
-  visitPhotos: [{ url: String }],
+  visitPhotos: [{ url: String, caption: String }],
   visits: [{ company: String, location: String, date: String, description: String, takeaways: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const calendarSchema = new mongoose.Schema({
@@ -216,21 +218,22 @@ const calendarSchema = new mongoose.Schema({
   venue: String,
   category: String,
   description: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  link: String,
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const photoSchema = new mongoose.Schema({
   title: String,
   category: String,
   url: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const videoSchema = new mongoose.Schema({
   title: String,
   category: String,
   url: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const pressSchema = new mongoose.Schema({
@@ -239,7 +242,7 @@ const pressSchema = new mongoose.Schema({
   date: String,
   link: String,
   image: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const researchJournalSchema = new mongoose.Schema({
@@ -249,10 +252,10 @@ const researchJournalSchema = new mongoose.Schema({
   image: String,
   bannerImage: String,
   journalCoverImage: String,
-  editorialBoardPhotos: [{ url: String }],
+  editorialBoardPhotos: [{ url: String, caption: String }],
   stats: [{ label: String, value: String }],
   guidelinesLink: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const portalSchema = new mongoose.Schema({
@@ -260,17 +263,19 @@ const portalSchema = new mongoose.Schema({
   instructions: String,
   link: String,
   image: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const placementSchema = new mongoose.Schema({
   placementNumbers: [{ value: String, label: String, icon: String }],
   recruitingPartners: [{ name: String, logo: String }],
-  successStories: [{ name: String, program: String, company: String, package: String, quote: String, image: String }],
-  placementProcess: [{ step: String, desc: String }],
+  successStories: [{ name: String, program: String, company: String, role: String, batch: String, package: String, quote: String, image: String }],
+  placementProcess: [{ step: String, title: String, desc: String }],
   bannerImage: String,
   ceremonyPhoto: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  placementCeremonyImages: [{ url: String, caption: String }],
+  statsInfographic: String,
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const researchProjectSchema = new mongoose.Schema({
@@ -279,7 +284,8 @@ const researchProjectSchema = new mongoose.Schema({
   department: String,
   status: String,
   funding: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  duration: String,
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const publicationSchema = new mongoose.Schema({
@@ -288,7 +294,9 @@ const publicationSchema = new mongoose.Schema({
   journal: String,
   year: String,
   doi: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  impactFactor: String,
+  link: String,
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const alumniSchema = new mongoose.Schema({
@@ -299,7 +307,7 @@ const alumniSchema = new mongoose.Schema({
   currentRole: String,
   quote: String,
   image: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const careerSchema = new mongoose.Schema({
@@ -308,7 +316,7 @@ const careerSchema = new mongoose.Schema({
   experience: String,
   dept: String,
   type: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const feedbackSchema = new mongoose.Schema({
@@ -318,7 +326,7 @@ const feedbackSchema = new mongoose.Schema({
   subject: String,
   message: String,
   rating: Number,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const admissionSchema = new mongoose.Schema({
@@ -328,19 +336,19 @@ const admissionSchema = new mongoose.Schema({
   admissionContact: { phone: String, email: String },
   scholarships: [{ category: String, concession: String, description: String }],
   bannerImage: String,
-  orientationPhotos: [{ url: String }],
+  orientationPhotos: [{ url: String, caption: String }],
   scholarshipsBanner: String,
-  scholarshipsHandoverPhotos: [{ url: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  scholarshipsHandoverPhotos: [{ url: String, caption: String }],
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const programsOverviewSchema = new mongoose.Schema({
   content: String,
   image: String,
   bannerImage: String,
-  editorialPhotos: [{ url: String }],
+  editorialPhotos: [{ url: String, caption: String }],
   keyPoints: [{ point: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const certificateOverviewSchema = new mongoose.Schema({
@@ -348,7 +356,9 @@ const certificateOverviewSchema = new mongoose.Schema({
   subtitle: String,
   content: String,
   image: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  bannerImage: String,
+  images: [{ url: String, caption: String }],
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const internshipExternshipSchema = new mongoose.Schema({
@@ -357,9 +367,9 @@ const internshipExternshipSchema = new mongoose.Schema({
   overview: String,
   image: String,
   bannerImage: String,
-  images: [{ url: String }],
+  images: [{ url: String, caption: String }],
   opportunities: [{ title: String, desc: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const genericPageSchema = new mongoose.Schema({
@@ -368,9 +378,9 @@ const genericPageSchema = new mongoose.Schema({
   content: String,
   image: String,
   bannerImage: String,
-  images: [{ url: String }],
+  images: [{ url: String, caption: String }],
   items: [{ title: String, desc: String, icon: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const certificateSchema = new mongoose.Schema({
@@ -379,7 +389,7 @@ const certificateSchema = new mongoose.Schema({
   fee: String,
   eligibility: String,
   desc: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const courseSchema = new mongoose.Schema({
@@ -392,7 +402,7 @@ const courseSchema = new mongoose.Schema({
   curriculumStructure: String,
   careerScope: String,
   image: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const visitingFacultySchema = new mongoose.Schema({
@@ -401,7 +411,8 @@ const visitingFacultySchema = new mongoose.Schema({
   specialisation: String,
   impact: String,
   bar: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  image: String,
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const navbarSchema = new mongoose.Schema({
@@ -417,12 +428,12 @@ const navbarSchema = new mongoose.Schema({
   }],
   searchableItems: [{ name: String, href: String }],
   popularSearches: [{ text: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const footerSchema = new mongoose.Schema({
   aboutText: String,
-  socialLinks: { facebook: String, instagram: String, linkedin: String, youtube: String },
+  socialLinks: { facebook: String, instagram: String, linkedin: String, youtube: String, twitter: String },
   contactInfo: {
     address: String,
     phone: String,
@@ -432,22 +443,22 @@ const footerSchema = new mongoose.Schema({
   quickLinks: [{ label: String, href: String }],
   programs: [{ label: String, href: String }],
   campus: [{ label: String, href: String }],
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 const infrastructureSchema = new mongoose.Schema({
-  library: { image: String, content: String, totalBooks: String, bannerImage: String, images: [{ url: String }] },
+  library: { image: String, content: String, totalBooks: String, bannerImage: String, images: [{ url: String, caption: String }] },
   mootCourt: { image: String, description: String },
-  hostel: { image: String, content: String, bannerImage: String, images: [{ url: String }] },
-  infrastructure: { bannerImage: String, images: [{ url: String }] },
-  auditorium: { bannerImage: String, images: [{ url: String }] },
-  sports: { bannerImage: String, images: [{ url: String }] },
-  itLab: { bannerImage: String, images: [{ url: String }] },
+  hostel: { image: String, content: String, bannerImage: String, images: [{ url: String, caption: String }] },
+  infrastructure: { bannerImage: String, images: [{ url: String, caption: String }] },
+  auditorium: { bannerImage: String, images: [{ url: String, caption: String }] },
+  sports: { bannerImage: String, images: [{ url: String, caption: String }] },
+  itLab: { bannerImage: String, images: [{ url: String, caption: String }] },
   newsEventsBanner: String,
   alumniNetworkBanner: String,
   alumniMeetPhoto: String,
   newsEventsBannerImage: String,
-  pageGallery: { title: String, images: [{ url: String }] }
+  pageGallery: { title: String, images: [{ url: String, caption: String }] }
 }, { timestamps: true });
 
 module.exports = {
@@ -457,7 +468,7 @@ module.exports = {
   LegalDownload: mongoose.model('LegalDownload', downloadSchema, 'legal_downloads'),
   LegalPastPaper: mongoose.model('LegalPastPaper', downloadSchema, 'legal_pastpapers'),
   LegalGuestLecture: mongoose.model('LegalGuestLecture', lectureSchema, 'legal_guestlectures'),
-  LegalGuestLecturesPage: mongoose.model('LegalGuestLecturesPage', new mongoose.Schema({ title: String, subtitle: String, overview: String, image: String }, { timestamps: true }), 'legal_guestlecturespage'),
+  LegalGuestLecturesPage: mongoose.model('LegalGuestLecturesPage', new mongoose.Schema({ title: String, subtitle: String, overview: String, image: String, bannerImage: String }, { timestamps: true }), 'legal_guestlecturespage'),
   LegalIndustrialVisit: mongoose.model('LegalIndustrialVisit', visitSchema, 'legal_industrialvisits'),
   LegalCalendarEvent: mongoose.model('LegalCalendarEvent', calendarSchema, 'legal_calendarevents'),
   LegalPhoto: mongoose.model('LegalPhoto', photoSchema, 'legal_photos'),

@@ -54,33 +54,42 @@ function connectWithRetry(attempt = 1) {
     });
 }
 
+// Requests that arrive while the database is still connecting all wait for the
+// same attempt. Starting a new one per request would cut off the others.
 let dbConnectPromise = null;
-async function ensureDbConnected() {
-  const state = mongoose.connection.readyState;
-  console.log('[DB] readyState =', state);
-  if (state === 1) return;
+function ensureDbConnected() {
+  if (mongoose.connection.readyState === 1) return Promise.resolve();
+  if (!dbConnectPromise) {
+    dbConnectPromise = connectOnce().finally(() => { dbConnectPromise = null; });
+  }
+  return dbConnectPromise;
+}
+
+async function connectOnce() {
   const mongoUri = process.env.MONGODB_URI;
   if (!mongoUri) {
     throw new Error('MONGODB_URI is not configured');
   }
-  console.log('[DB] scheme =', mongoUri.split('://')[0]);
-  if (state !== 0) {
+  if (mongoose.connection.readyState !== 0) {
     try { await mongoose.disconnect(); } catch (_) {}
   }
-  const connectPromise = mongoose.connect(mongoUri, {
-    serverSelectionTimeoutMS: 5000,
-    connectTimeoutMS: 5000,
-    socketTimeoutMS: 10000,
-    maxPoolSize: 1,
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error('DB connect timed out after 7s')), 7000);
   });
-  const timeoutPromise = new Promise((_, reject) =>
-    setTimeout(() => reject(new Error('DB connect timed out after 7s')), 7000)
-  );
-  dbConnectPromise = Promise.race([connectPromise, timeoutPromise]).finally(() => {
-    dbConnectPromise = null;
-  });
-  await dbConnectPromise;
-  console.log('[DB] connected');
+  try {
+    await Promise.race([
+      mongoose.connect(mongoUri, {
+        serverSelectionTimeoutMS: 5000,
+        connectTimeoutMS: 5000,
+        socketTimeoutMS: 10000,
+        maxPoolSize: 5,
+      }),
+      timeout,
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 mongoose.connection.on('error', (err) => {
@@ -114,11 +123,9 @@ const leadRoutes = require('./routes/leads');
 const contactRoutes = require('./routes/contacts');
 const homepageRoutes = require('./routes/homepage');
 const userRoutes = require('./routes/users');
-const leadCtrl = require('./controllers/leadController');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
-app.get('/api/leads/all', leadCtrl.getAllLeads);
 app.use('/api/leads', leadRoutes);
 app.use('/api/contacts', contactRoutes);
 app.use('/api/homepage', homepageRoutes);
@@ -182,6 +189,9 @@ app.use('/api/dynamic-pages', dynamicPageRoutes);
 // Admin section visibility + duplicated sections (used by the admin panel sidebar)
 app.use('/api/page-settings', require('./routes/pageSettings'));
 app.use('/api/cloned-pages', require('./routes/clonedPages'));
+
+// Editable wording, images and links for text that has no dedicated CMS field
+app.use('/api/page-content', require('./routes/pageContent'));
 
 // Page Layout & Dynamic Section Ordering
 const pageLayoutRoutes = require('./routes/pageLayouts');
