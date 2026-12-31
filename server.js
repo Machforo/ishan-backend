@@ -33,16 +33,19 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use('/', express.static('public'));
 
 // Database Connection
-const MONGO_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/ishan-cms';
 const MONGO_OPTS = {
   serverSelectionTimeoutMS: 10000,  // give up selecting a server after 10s
   socketTimeoutMS: 45000,           // close idle sockets after 45s
-  heartbeatFrequencyMS: 10000,      // check server health every 10s
-  maxPoolSize: 10,
+  maxPoolSize: 1,                   // keep pool small for serverless Workers
 };
 
+const isCloudflareWorker =
+  typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
+const isLocalRun = !isCloudflareWorker && require.main === module;
+
 function connectWithRetry(attempt = 1) {
-  mongoose.connect(MONGO_URI, MONGO_OPTS)
+  const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/ishan-cms';
+  mongoose.connect(mongoUri, MONGO_OPTS)
     .then(() => console.log('Connected to MongoDB'))
     .catch((err) => {
       const delay = Math.min(attempt * 2000, 30000); // up to 30s back-off
@@ -51,15 +54,45 @@ function connectWithRetry(attempt = 1) {
     });
 }
 
+let dbConnectPromise = null;
+async function ensureDbConnected() {
+  if (mongoose.connection.readyState === 1) return;
+  const mongoUri = process.env.MONGODB_URI;
+  if (!mongoUri) {
+    throw new Error('MONGODB_URI is not configured');
+  }
+  if (!dbConnectPromise) {
+    dbConnectPromise = mongoose.connect(mongoUri, MONGO_OPTS).finally(() => {
+      dbConnectPromise = null;
+    });
+  }
+  await dbConnectPromise;
+}
+
 mongoose.connection.on('error', (err) => {
   console.error('MongoDB runtime error:', err.message);
 });
-mongoose.connection.on('disconnected', () => {
-  console.warn('MongoDB disconnected — attempting reconnect...');
-  connectWithRetry();
-});
 
-connectWithRetry();
+if (isLocalRun) {
+  mongoose.connection.on('disconnected', () => {
+    console.warn('MongoDB disconnected — attempting reconnect...');
+    connectWithRetry();
+  });
+  connectWithRetry();
+} else {
+  // In Cloudflare Workers, lazily connect per request (skip health check)
+  app.use(async (req, res, next) => {
+    if (req.path === '/api/health') return next();
+    if (!req.path.startsWith('/api/')) return next();
+    try {
+      await ensureDbConnected();
+      next();
+    } catch (err) {
+      console.error('Database connection error:', err.message);
+      res.status(503).json({ error: 'Database connection failed', message: err.message });
+    }
+  });
+}
 
 // Routes
 const authRoutes = require('./routes/auth');
@@ -197,6 +230,10 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Ishan CMS Backend is running' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+if (isLocalRun) {
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}
+
+module.exports = app;

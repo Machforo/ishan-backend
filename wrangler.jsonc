@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ishan-backend",
+  "account_id": "d6cc10847484a27b67ffeda72e3cef35",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "nodejs_compat_populate_process_env"
+  ],
+  "assets": {
+    "directory": "./public"
+  }
+  // Attach custom domain once ishaninstitute.edu.in shows Active in Cloudflare:
+  // "routes": [
+  //   { "pattern": "api.ishaninstitute.edu.in", "custom_domain": true }
+  // ]
+}
